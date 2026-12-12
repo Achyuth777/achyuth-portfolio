@@ -1,4 +1,4 @@
-export const email = "achyuthpvvirat@gmail.com";
+export const email = "achyuth.web3@gmail.com";
 export const nav = [
   ["/", "Home"],
   ["/about", "About"],
@@ -97,7 +97,7 @@ export const projects: Project[] = [
       "Cloudflare D1 / R2",
     ],
     repo: "https://github.com/Achyuth777/treasuryflow",
-    demo: "https://treasuryflow-smoky.vercel.app",
+    demo: "https://treasuryflows.vercel.app",
     problem:
       "A payment request, its approval and its ledger entry can drift apart. Retrying an interrupted workflow should never create a second payment.",
     concept:
@@ -142,7 +142,7 @@ export const projects: Project[] = [
       "Gemini API (optional)",
     ],
     repo: "https://github.com/Achyuth777/argus-ai",
-    demo: "https://argus-ai-mu.vercel.app",
+    demo: "https://argus-sooty.vercel.app",
     problem:
       "A healthy-looking collateral position can change quickly when the market moves. A headline balance alone does not explain liquidation exposure.",
     concept:

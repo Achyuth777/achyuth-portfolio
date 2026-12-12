@@ -38,11 +38,12 @@ export default function CaseStudy({ p }: { p: Project }) {
       <section className="build-context" aria-label="Project context">
         <div>
           <Label>HOW THIS WAS BUILT</Label>
-          <h2>AI-assisted, and still learning.</h2>
+          <h2>Designed and built, end to end.</h2>
           <p>
-            I used AI coding tools extensively to build this project. I’m
-            working through the implementation so I can explain the decisions,
-            debug problems and make changes with more independence.
+            I owned the architecture and built the working system: the
+            interface, the data path, and the checks that keep it correct.
+            AI coding tools accelerated implementation. The structure, the
+            tradeoffs, and the code I can walk through are mine.
           </p>
         </div>
         <div>
