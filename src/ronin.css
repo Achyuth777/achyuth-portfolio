@@ -306,9 +306,14 @@ em {
 .ronin-header {
   position: absolute;
   inset: 0 0 auto;
-  background: linear-gradient(#18100899, transparent);
+  background: linear-gradient(
+    180deg,
+    #120c09e6 0%,
+    #120c0980 62%,
+    transparent 100%
+  );
   border: 0;
-  color: var(--cream);
+  color: #fff6ea;
 }
 .ronin-header .menu-button {
   background: #140e0b99;
@@ -362,8 +367,21 @@ em {
 .ronin-shade {
   z-index: -2;
   background:
-    linear-gradient(90deg, #1a0e0abd, transparent 67%),
-    linear-gradient(0deg, #160c08bd, transparent 46%, #31160d22);
+    linear-gradient(
+      90deg,
+      rgba(12, 7, 4, 0.92) 0%,
+      rgba(12, 7, 4, 0.84) 26%,
+      rgba(12, 7, 4, 0.5) 48%,
+      rgba(12, 7, 4, 0.16) 68%,
+      transparent 82%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 8, 5, 0.72) 0%,
+      rgba(14, 8, 5, 0.18) 20%,
+      transparent 46%,
+      rgba(10, 6, 4, 0.78) 100%
+    );
 }
 .ronin-content {
   height: 100%;
