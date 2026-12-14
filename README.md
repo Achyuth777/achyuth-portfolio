@@ -40,11 +40,11 @@ npm run preview
 
 Original home anchors `#home`, `#projects`, `#about`, `#skills`, `#journey`, `#contact` and `#main` are retained. The old project dialogs are now full, directly linkable case studies. Unknown URLs receive the built `404.html` on a compatible static host.
 
-## Deploy a review preview on Vercel
+## Deployment
 
-This work belongs on `feat/cyber-ronin-2`; **do not merge until the preview is reviewed**. The existing production branch remains `main`.
+`main` deploys to production on Vercel through the GitHub integration. Other branches and pull requests get Vercel preview deployments.
 
-The repository now includes `vercel.json` declaring Vite, `npm ci`, `npm run build` and `dist`. If an old dashboard override still forces the original no-build setup, remove that override or set the same values. Root directory: repository root. No environment variables. Import the review branch as a preview through the existing GitHub/Vercel integration. Review mobile, desktop and keyboard behavior before merging. A merge into the production branch can trigger deployment; no production deployment is performed by these scripts.
+`vercel.json` declares Vite, `npm ci`, `npm run build`, and `dist`. The root directory is the repository root. No environment variables are required.
 
 ## Architecture
 
