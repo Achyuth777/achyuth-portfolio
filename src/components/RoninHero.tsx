@@ -66,7 +66,10 @@ export default function RoninHero() {
             <a className="button primary" href="#projects">
               Explore my work <span>↘</span>
             </a>
-            <a className="button resume-link" href="/resume/achyuth-pv-resume.pdf" target="_blank" rel="noreferrer">View résumé ↗</a>
+            <span className="resume-pair">
+              <a className="button resume-link" href="/resume/achyuth-pv-resume.pdf" target="_blank" rel="noreferrer">View résumé ↗</a>
+              <a className="resume-ats" href="/resume/achyuth-pv-resume-ats.pdf" target="_blank" rel="noreferrer">ATS version</a>
+            </span>
             <a
               className="ronin-github"
               href="https://github.com/Achyuth777"
