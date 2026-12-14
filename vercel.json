@@ -4,6 +4,18 @@
   "installCommand": "npm ci",
   "outputDirectory": "dist",
   "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/resume",
+      "destination": "/resume/achyuth-pv-resume.pdf",
+      "permanent": true
+    },
+    {
+      "source": "/resume/",
+      "destination": "/resume/achyuth-pv-resume.pdf",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

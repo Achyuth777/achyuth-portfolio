@@ -249,14 +249,24 @@ export default function App({ initialPath = "/" }: { initialPath?: string }) {
           ))}
         </nav>
         <div className="header-right">
-          <a
-            className="header-resume"
-            href="/resume/achyuth-pv-resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Résumé ↗
-          </a>
+          <span className="header-resume-group">
+            <a
+              className="header-resume"
+              href="/resume/achyuth-pv-resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Résumé ↗
+            </a>
+            <a
+              className="resume-ats"
+              href="/resume/achyuth-pv-resume-ats.pdf"
+              target="_blank"
+              rel="noreferrer"
+            >
+              ATS version
+            </a>
+          </span>
           <a className="header-contact" href={sectionHref("/contact")}>
             Let’s talk ↗
           </a>
