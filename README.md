@@ -2,7 +2,10 @@
 
 # Achyuth PV / Cyber Ronin 2.0
 
-A complete React + TypeScript portfolio with nine prerendered pages, the original orange Cyber Ronin hero and interactive Three.js project installations, project case studies and interactive explanatory models. Personal identity: **Achyuth PV · B.Tech IT · SRMIST Ramapuram · IT-A**.
+Live portfolio: [https://achyuth.tech](https://achyuth.tech)  
+Résumé: [https://achyuth.tech/resume](https://achyuth.tech/resume) (ATS-friendly PDF: [https://achyuth.tech/resume/achyuth-pv-resume-ats.pdf](https://achyuth.tech/resume/achyuth-pv-resume-ats.pdf))
+
+A complete React + TypeScript portfolio with nine prerendered pages, the original orange Cyber Ronin hero and project screenshot previews, project case studies and interactive explanatory models. Personal identity: **Achyuth PV · B.Tech IT · SRMIST Ramapuram · IT-A**.
 
 ## Run and build
 
