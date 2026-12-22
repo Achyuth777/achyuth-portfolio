@@ -211,27 +211,39 @@ export default function About({ embedded = false }: { embedded?: boolean }) {
           <div className="worknotes-heading">
             <Label>THAT’S HOW THESE HAPPENED</Label>
             <h2 id="worknotes-title">
-              Three interests.
+              Five ideas.
               <br />
-              Three tabs still open.
+              Five tabs still open.
             </h2>
           </div>
           <div className="worknotes-list">
             {[
               [
                 "01",
-                "SupplyLens",
-                "What if you could spot a stock shortage before it became a problem?",
-                "supplylens",
+                "CallCoach",
+                "What if you could practise an interview out loud, with someone who asks why?",
+                "callcoach",
               ],
               [
                 "02",
+                "Potluck Pledge",
+                "What happens when two people tap the last spot at the same moment?",
+                "potluck-pledge",
+              ],
+              [
+                "03",
                 "TreasuryFlow",
                 "Who approved this payment, and what happens if it fails halfway?",
                 "treasuryflow",
               ],
               [
-                "03",
+                "04",
+                "SupplyLens",
+                "What if you could spot a stock shortage before it became a problem?",
+                "supplylens",
+              ],
+              [
+                "05",
                 "Argus AI",
                 "What happens to a DeFi position if the market drops?",
                 "argus-ai",

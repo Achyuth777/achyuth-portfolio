@@ -33,8 +33,9 @@ export default function Home() {
             </h2>
           </div>
           <p>
-            A supply-chain planner, a payments app and a DeFi risk simulator.
-            Pick one to see the demo and what’s behind it.
+            An interview coach, a potluck list on AWS and a payments app, plus a
+            supply-chain planner and a DeFi risk simulator. Pick one to see the
+            demo and what’s behind it.
           </p>
         </div>
         <ProjectOverview />

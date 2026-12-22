@@ -1,13 +1,19 @@
-import { type CSSProperties } from "react";
+import { lazy, Suspense, type CSSProperties } from "react";
 import { projects, type Project } from "../data";
 import { Arrow, Button, Label, Next } from "../components/UI";
 import ProjectPreview from "../components/ProjectPreview";
-import Lab from "../components/Labs";
 import SpotlightCard from "../vendor/SpotlightCard";
 import { useReducedMotion } from "../components/useReducedMotion";
+// Only case studies use the interactive models, so other pages do not load them.
+const Lab = lazy(() => import("../components/Labs"));
+const builtSolo = {
+  title: "Designed and built, end to end.",
+  body: "I owned the architecture and built the working system: the interface, the data path, and the checks that keep it correct. AI coding tools accelerated implementation. The structure, the tradeoffs, and the code I can walk through are mine.",
+};
 export default function CaseStudy({ p }: { p: Project }) {
   const reduced = useReducedMotion();
-  const next = projects[(projects.indexOf(p) + 1) % 3];
+  const next = projects[(projects.indexOf(p) + 1) % projects.length];
+  const built = p.built ?? builtSolo;
   return (
     <div
       className="page case-page"
@@ -38,13 +44,8 @@ export default function CaseStudy({ p }: { p: Project }) {
       <section className="build-context" aria-label="Project context">
         <div>
           <Label>HOW THIS WAS BUILT</Label>
-          <h2>Designed and built, end to end.</h2>
-          <p>
-            I owned the architecture and built the working system: the
-            interface, the data path, and the checks that keep it correct.
-            AI coding tools accelerated implementation. The structure, the
-            tradeoffs, and the code I can walk through are mine.
-          </p>
+          <h2>{built.title}</h2>
+          <p>{built.body}</p>
         </div>
         <div>
           <Label>TRY IT WITH CONTEXT</Label>
@@ -63,24 +64,9 @@ export default function CaseStudy({ p }: { p: Project }) {
         <div>
           <span className="label">PROJECT PREVIEW / LANDING PAGE</span>
           <h2>
-            {p.slug === "supplylens" ? (
-              <>
-                Signals become
-                <br />
-                <em>decisions.</em>
-              </>
-            ) : p.slug === "treasuryflow" ? (
-              <>
-                Trust is a<br />
-                <em>process.</em>
-              </>
-            ) : (
-              <>
-                Understand
-                <br />
-                <em>the exposure.</em>
-              </>
-            )}
+            {p.cover[0]}
+            <br />
+            <em>{p.cover[1]}</em>
           </h2>
         </div>
         <ProjectPreview slug={p.slug} name={p.name} />
@@ -96,20 +82,16 @@ export default function CaseStudy({ p }: { p: Project }) {
       <div className="case-lab">
         <div>
           <Label>02 / EXPLORE THE LOGIC</Label>
-          <h2>
-            {p.slug === "supplylens"
-              ? "When does stock run out?"
-              : p.slug === "treasuryflow"
-                ? "Who can authorize a payment?"
-                : "What does a market shock change?"}
-          </h2>
+          <h2>{p.question}</h2>
           <p>
             Adjust the model. See the relationship. This original explanatory
             study simplifies a concept in the project; it is not the production
             application.
           </p>
         </div>
-        <Lab slug={p.slug} />
+        <Suspense fallback={<div className="lab lab-loading" />}>
+          <Lab slug={p.slug} />
+        </Suspense>
       </div>
       <section className="architecture-section">
         <Label>03 / INSIDE THE SYSTEM</Label>

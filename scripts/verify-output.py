@@ -4,7 +4,8 @@ from html.parser import HTMLParser
 from urllib.parse import urlparse,unquote
 import gzip,json
 root=Path('dist')
-routes=['/','/about','/projects','/skills','/experience','/contact','/projects/supplylens','/projects/treasuryflow','/projects/argus-ai']
+slugs=['callcoach','potluck-pledge','treasuryflow','supplylens','argus-ai']
+routes=['/','/about','/projects','/skills','/experience','/contact',*('/projects/'+s for s in slugs)]
 class Page(HTMLParser):
  def __init__(self,text):
   super().__init__();self.ids=[];self.links=[];self.h1=0;self.assets=[];self.labels=[];self.inputs=[];self.feed(text)
@@ -40,7 +41,7 @@ initial=next(v for k,v in sizes.items() if k.startswith('index-'))
 assert not any(k.startswith('three-scene-') for k in sizes), 'unexpected 3D runtime'
 assert initial['gzip']<100_000,sizes
 
-print('PASS: 9 prerendered routes, original anchors, unique IDs, H1 structure, internal links, asset references, form labels and JS budgets.')
+print(f'PASS: {len(routes)} prerendered routes, original anchors, unique IDs, H1 structure, internal links, asset references, form labels and JS budgets.')
 print(json.dumps(sizes,indent=2))
 
 # Ronin restoration: preserve the original image pair and font, not the superseded film.
@@ -50,8 +51,11 @@ assert 'hf_20260831_123709_183f0065-efb2-4bb2-a849-13aaa5af2f3f' in hero
 assert 'Orbitron-Medium' in hero
 assert 'Project overview' in hero
 assert 'Unseal sculpture' not in hero
-assert '/previews/supplylens.webp' in hero
+assert f'/previews/{slugs[0]}.webp' in hero
 assert 'DEVELOPER UNIVERSE' not in (root/'skills/index.html').read_text()
-for slug in ['supplylens','treasuryflow','argus-ai']: assert (root/'previews'/f'{slug}.webp').exists()
+for slug in slugs:
+ assert (root/'previews'/f'{slug}.webp').exists()
+ case=(root/'projects'/slug/'index.html').read_text()
+ assert 'INTERACTIVE FIELD STUDY' in case and '<!--$?-->' not in case,(slug,'model must be readable without JavaScript')
 assert 'hf_20261005_143740' not in hero
 print('PASS: original Ronin artwork, typography, accessible project controls and no superseded film.')

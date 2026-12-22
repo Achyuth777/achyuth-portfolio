@@ -1,0 +1,361 @@
+<!doctype html>
+<!-- Source of public/resume/achyuth-pv-resume.pdf.
+     To update it: edit this file, open it in Chrome, then Print > Save as PDF
+     with A4 paper, no margins and "Background graphics" on. Keep it to one page
+     and keep the facts the same as the ATS version. -->
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Achyuth PV - Full Stack Developer Resume</title>
+    <meta name="author" content="Achyuth PV" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 210mm;
+        height: 297mm;
+        padding: 20pt 27pt 0;
+        overflow: hidden;
+        font: 400 8.8pt/12.2pt Rubik, sans-serif;
+        color: #262626;
+        background:
+          radial-gradient(ellipse 200pt 270pt at 0 0, #d3f4ea, #d3f4ea00),
+          radial-gradient(ellipse 190pt 220pt at 100% 100%, #d3f4ea, #d3f4ea00),
+          radial-gradient(ellipse 190pt 260pt at 104% 46%, #fdebdc, #fdebdc00),
+          radial-gradient(ellipse 230pt 190pt at 32% 76%, #fdf1e7, #fdf1e700),
+          #fdfcfa;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      svg {
+        width: 7.4pt;
+        height: 7.4pt;
+        flex: none;
+        fill: none;
+        stroke: #7b1fa2;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      header {
+        position: relative;
+        height: 88pt;
+      }
+      h1 {
+        font: 700 23pt/27pt Rubik, sans-serif;
+        letter-spacing: -0.4pt;
+        color: #111827;
+      }
+      .role {
+        font: 600 11.5pt/16pt Rubik, sans-serif;
+        color: #7b1fa2;
+      }
+      .contact {
+        display: flex;
+        gap: 12pt;
+        margin-top: 4pt;
+        font-size: 8.4pt;
+        line-height: 10.2pt;
+      }
+      .contact > * {
+        display: flex;
+        align-items: center;
+        gap: 2.6pt;
+      }
+      .photo {
+        position: absolute;
+        right: 0;
+        top: 7pt;
+        width: 66pt;
+        height: 66pt;
+        border-radius: 50%;
+        border: 0.75pt solid #d8dbe0;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 268pt 1fr;
+        gap: 19pt;
+      }
+      section + section {
+        margin-top: 15pt;
+      }
+      h2 {
+        font: 600 11pt/14pt Rubik, sans-serif;
+        letter-spacing: 0.25pt;
+        text-transform: uppercase;
+        color: #111827;
+        border-bottom: 0.75pt solid #111827;
+        padding-bottom: 2.6pt;
+        margin-bottom: 7pt;
+      }
+      article + article {
+        border-top: 0.6pt dashed #cfd3d9;
+        margin-top: 7pt;
+        padding-top: 7pt;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8pt;
+      }
+      h3 {
+        font: 600 10pt/13pt Rubik, sans-serif;
+        color: #111827;
+      }
+      time {
+        display: flex;
+        align-items: center;
+        gap: 3pt;
+        font-size: 8.2pt;
+        color: #4b5563;
+        white-space: nowrap;
+      }
+      .org {
+        font: 500 9.5pt/12.6pt Rubik, sans-serif;
+        color: #7b1fa2;
+      }
+      .links a {
+        display: flex;
+        align-items: center;
+        gap: 2.4pt;
+        font: 500 8pt/11pt Rubik, sans-serif;
+        color: #7b1fa2;
+      }
+      .about {
+        font-size: 8.4pt;
+        line-height: 11.6pt;
+        color: #4b5563;
+      }
+      .about b {
+        font-weight: 500;
+      }
+      ul {
+        list-style: none;
+        margin-top: 2pt;
+      }
+      li {
+        position: relative;
+        padding-left: 7.5pt;
+        margin-top: 1.4pt;
+      }
+      li::before {
+        content: "";
+        position: absolute;
+        left: 0.6pt;
+        top: 5.2pt;
+        width: 2.4pt;
+        height: 2.4pt;
+        border-radius: 50%;
+        background: #262626;
+      }
+      .skills p + p {
+        margin-top: 2.4pt;
+      }
+      .skills b {
+        font-weight: 600;
+        color: #111827;
+      }
+      .certs h3 {
+        font-size: 9.6pt;
+        line-height: 12pt;
+      }
+      .certs p {
+        font-size: 8.7pt;
+        line-height: 11.4pt;
+        color: #4b5563;
+      }
+      .certs article + article {
+        margin-top: 5pt;
+        padding-top: 5pt;
+      }
+      .online {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .online a {
+        display: flex;
+        align-items: center;
+        gap: 5.5pt;
+        font-size: 8.4pt;
+        line-height: 11.4pt;
+      }
+      .online b {
+        display: block;
+        font: 600 9.5pt/12.4pt Rubik, sans-serif;
+        color: #111827;
+      }
+      .online svg {
+        width: 17pt;
+        height: 17pt;
+        padding: 4.2pt;
+        border-radius: 50%;
+        background: #7b1fa2;
+        stroke: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <svg style="display: none">
+      <symbol id="phone" viewBox="0 0 24 24">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"
+        />
+      </symbol>
+      <symbol id="mail" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8" />
+      </symbol>
+      <symbol id="link" viewBox="0 0 24 24">
+        <path
+          d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"
+        />
+      </symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+        <circle cx="12" cy="10" r="3" />
+      </symbol>
+      <symbol id="cal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="18" rx="2" />
+        <path d="M16 2v4M8 2v4M3 10h18" />
+      </symbol>
+      <symbol id="github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4M9 18c-4.51 2-5-2-7-2"
+        />
+      </symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path
+          d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <h1>ACHYUTH PV</h1>
+      <p class="role">B.Tech IT Student | Full Stack Developer</p>
+      <div class="contact">
+        <a href="tel:+919363225545"><svg><use href="#phone" /></svg>+91 9363225545</a>
+        <a href="mailto:achyuth.web3@gmail.com"><svg><use href="#mail" /></svg>achyuth.web3@gmail.com</a>
+        <a href="https://achyuth.tech"><svg><use href="#link" /></svg>achyuth.tech</a>
+      </div>
+      <div class="contact">
+        <a href="https://www.linkedin.com/in/achyuth-pv-78653528a/"><svg><use href="#link" /></svg>linkedin.com/in/achyuth-pv-78653528a</a>
+        <span><svg><use href="#pin" /></svg>Chennai, India</span>
+      </div>
+      <img class="photo" src="photo.jpg" alt="Achyuth PV" />
+    </header>
+    <main>
+      <div>
+        <section>
+          <h2>Summary</h2>
+          <p>IT student who builds full stack web applications end to end: React and TypeScript on the frontend, Node.js and Spring Boot on the backend, hosted on AWS and Vercel. Looking for a full stack developer internship.</p>
+        </section>
+        <section>
+          <h2>Experience</h2>
+          <article>
+            <div class="top"><h3>Web3 Head</h3><time><svg><use href="#cal" /></svg>Aug 2025 - Present</time></div>
+            <p class="org">CodeKrafters, SRM Ramapuram</p>
+            <ul><li>Helped host Launchpad, an event that introduced the club and its domains.</li></ul>
+          </article>
+          <article>
+            <div class="top"><h3>Growth Marketing Intern</h3><time><svg><use href="#cal" /></svg>May 2026 - Jul 2026</time></div>
+            <p class="org">Kodeus AI</p>
+            <ul><li>Created content and worked on outreach to help people find the product and understand its value.</li></ul>
+          </article>
+          <article>
+            <div class="top"><h3>Stellar India Ambassador</h3><time><svg><use href="#cal" /></svg>Apr 2025 - May 2026</time></div>
+            <p class="org">Stellar Development Foundation</p>
+            <ul><li>Organised a Stellar Blockchain Basics session in Chennai and promoted the technology to developers.</li></ul>
+          </article>
+          <article>
+            <div class="top"><h3>Volunteer</h3><time><svg><use href="#cal" /></svg>May 2025</time></div>
+            <p class="org">Chinmaya Mission</p>
+            <ul><li>Taught children about Indian history at Cool Camp and helped with activities at Chill Camp in Dec 2024.</li></ul>
+          </article>
+        </section>
+        <section>
+          <h2>Education</h2>
+          <div class="top"><h3>B.Tech, Information Technology</h3><time><svg><use href="#cal" /></svg>2024 - 2028 (expected)</time></div>
+          <p class="org">SRM Institute of Science and Technology, Ramapuram, Chennai</p>
+          <ul><li>CGPA: 8.29</li></ul>
+        </section>
+        <section class="skills">
+          <h2>Skills</h2>
+          <p><b>Frontend:</b> React, Next.js, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, responsive design</p>
+          <p><b>Backend:</b> Node.js, Java, Spring Boot, REST APIs, WebSocket, AI APIs (Gemini)</p>
+          <p><b>Databases:</b> PostgreSQL, SQL, DynamoDB (NoSQL), MongoDB (course)</p>
+          <p><b>Cloud and deployment:</b> AWS (Lambda, API Gateway, Amplify, SAM), Docker, Vercel, Render</p>
+          <p><b>Testing and tools:</b> JUnit, Vitest, GitHub Actions CI/CD, Git version control</p>
+          <p><b>Other:</b> Python, Solidity, Solana, EVM</p>
+        </section>
+        <section>
+          <h2>Find me online</h2>
+          <div class="online">
+            <a href="https://github.com/Achyuth777"><svg><use href="#github" /></svg><span><b>GitHub</b>github.com/Achyuth777</span></a>
+            <a href="https://achyuth.tech"><svg><use href="#globe" /></svg><span><b>Website</b>achyuth.tech</span></a>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section>
+          <h2>Projects</h2>
+          <article>
+            <div class="top"><h3>CallCoach</h3><time><svg><use href="#cal" /></svg>Dec 2026</time></div>
+            <p class="links"><a href="https://github.com/Achyuth777/CallCoach"><svg><use href="#link" /></svg>github.com/Achyuth777/CallCoach</a><a href="https://call-coach-v1.vercel.app"><svg><use href="#link" /></svg>call-coach-v1.vercel.app</a></p>
+            <p class="about"><b>Spoken interview practice app</b><br />React, TypeScript, Java, Spring Boot, PostgreSQL</p>
+            <ul>
+              <li>Built live WebSocket sessions for practising technical, HR, behavioural and system design interviews.</li>
+              <li>Connected a third-party AI API (Gemini) to play the interviewer and give users scored feedback.</li>
+              <li>Saved transcripts and reports in PostgreSQL so users can review each session afterwards.</li>
+              <li>Tested the React frontend and Spring Boot API with 85 JUnit and Vitest test files to catch faults early.</li>
+              <li>Debugged and fixed a login failure on iPhone and Safari by routing API calls through Vercel.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="top"><h3>Potluck Pledge</h3><time><svg><use href="#cal" /></svg>Dec 2026</time></div>
+            <p class="links"><a href="https://github.com/Achyuth777/potluck-pledge"><svg><use href="#link" /></svg>github.com/Achyuth777/potluck-pledge</a><a href="https://potluck-pledge.amplify.app"><svg><use href="#link" /></svg>potluck-pledge.amplify.app</a></p>
+            <p class="about"><b>Potluck planning app for WeMakeDevs Winter Hacks (AWS hackathon)</b><br />React, TypeScript, Node.js, AWS</p>
+            <ul>
+              <li>Built a shared list in a team of 4 so guests claim dishes from one link and hosts see what is still missing.</li>
+              <li>Stopped double claims with a DynamoDB transaction, tested by sending 8 claims for one spot at once.</li>
+              <li>Deployed the site and Node.js REST API on AWS (Amplify, API Gateway, Lambda) with no servers to run.</li>
+            </ul>
+          </article>
+          <article>
+            <div class="top"><h3>TreasuryFlow</h3><time><svg><use href="#cal" /></svg>Oct 2026 - Nov 2026</time></div>
+            <p class="links"><a href="https://github.com/Achyuth777/treasuryflow"><svg><use href="#link" /></svg>github.com/Achyuth777/treasuryflow</a><a href="https://treasuryflows.vercel.app"><svg><use href="#link" /></svg>treasuryflows.vercel.app</a></p>
+            <p class="about"><b>Supplier-payment app (demo, moves no real funds)</b><br />Java, Spring Boot, PostgreSQL, Solidity, Docker</p>
+            <ul>
+              <li>Built a four-stage payment workflow (request, approve, settle, reconcile) so no payment skips a check.</li>
+              <li>Made retries safe with idempotent execution and event-based recovery, so no payment goes out twice.</li>
+              <li>Packaged the app and its Solidity contracts with Docker Compose and tested them in GitHub Actions CI.</li>
+            </ul>
+          </article>
+        </section>
+        <section class="certs">
+          <h2>Certifications</h2>
+          <article><h3>Using MongoDB with Python</h3><p>MongoDB (Jun 2025)</p></article>
+          <article><h3>Getting Started with AI</h3><p>IBM</p></article>
+          <article><h3>AI Fluency</h3><p>Claude Academy</p></article>
+          <article><h3>Solidity Smart Contract Development</h3><p>Cyfrin Updraft (Aug 2025)</p></article>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

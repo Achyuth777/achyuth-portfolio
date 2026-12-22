@@ -1,6 +1,158 @@
-import { useState } from "react";
-import { runway, health, approvals, canSettle } from "../labs";
+import { useState, type ReactNode } from "react";
+import {
+  runway,
+  health,
+  approvals,
+  canSettle,
+  checkQuote,
+  claims,
+} from "../labs";
+const sampleAnswer =
+  "Sign-in failed on iPhones. I traced it to the login cookie, then routed the API calls through our own address, and it worked.";
+const sampleQuotes = [
+  "routed the API calls through our own address",
+  "I led a team of five",
+  "it worked",
+];
 export default function Lab({ slug }: { slug: string }) {
+  if (slug === "callcoach") return <QuoteLab />;
+  if (slug === "potluck-pledge") return <ClaimLab />;
+  return <ModelLab slug={slug} />;
+}
+function Shell({ kind, children }: { kind: string; children: ReactNode }) {
+  return (
+    <section className="lab" aria-label="Interactive explanatory model">
+      <div className="label">
+        <span className="status-dot" />
+        INTERACTIVE FIELD STUDY / {kind}
+      </div>
+      {children}
+    </section>
+  );
+}
+function QuoteLab() {
+  const [answer, setAnswer] = useState(sampleAnswer);
+  const results = sampleQuotes.map((quote) => checkQuote(answer, quote));
+  const kept = results.filter((result) => result === "kept").length;
+  const dropped = results.length - kept;
+  return (
+    <Shell kind="EVIDENCE">
+      <div className="lab-reading">
+        <strong>
+          {kept}/{results.length}
+        </strong>
+        <span>
+          quotes kept
+          <br />
+          in the report
+        </span>
+      </div>
+      <label>
+        Sample answer (edit it)
+        <textarea
+          rows={4}
+          maxLength={400}
+          value={answer}
+          onChange={(e) => setAnswer(e.target.value)}
+        />
+      </label>
+      <ul className="quote-check">
+        {sampleQuotes.map((quote, i) => (
+          <li key={quote} className={results[i] === "kept" ? "kept" : ""}>
+            <span>“{quote}”</span>
+            <b>{results[i]}</b>
+          </li>
+        ))}
+      </ul>
+      <p className="lab-result" aria-live="polite">
+        {dropped} {dropped === 1 ? "quote" : "quotes"} dropped. The report only
+        quotes words that were said.
+      </p>
+      <small>
+        Illustrative version of the check CallCoach runs on a report. Case and
+        punctuation are ignored, and quotes under three words are dropped.
+      </small>
+    </Shell>
+  );
+}
+function ClaimLab() {
+  const [guests, setGuests] = useState(8),
+    [spots, setSpots] = useState(1),
+    [guarded, setGuarded] = useState(true);
+  const { accepted, refused, extra } = claims(guests, spots, guarded);
+  return (
+    <Shell kind="CLAIMS">
+      <div className="lab-reading">
+        <strong className={extra ? "danger" : ""}>
+          {accepted}/{guests}
+        </strong>
+        <span>
+          claims accepted
+          <br />
+          {spots} {spots === 1 ? "spot" : "spots"} open
+        </span>
+      </div>
+      <div className="runway" aria-hidden="true">
+        {Array.from({ length: guests }, (_, i) => (
+          <i key={i} className={i < accepted ? "filled" : ""} />
+        ))}
+      </div>
+      <label>
+        Guests tapping at once <output>{guests} guests</output>
+        <input
+          type="range"
+          min="2"
+          max="12"
+          value={guests}
+          onChange={(e) => setGuests(+e.target.value)}
+        />
+      </label>
+      <label>
+        Spots open <output>{spots}</output>
+        <input
+          type="range"
+          min="1"
+          max="4"
+          value={spots}
+          onChange={(e) => setSpots(+e.target.value)}
+        />
+      </label>
+      <div
+        className="actions"
+        role="group"
+        aria-label="Where the limit is checked"
+      >
+        <button
+          className={"button " + (guarded ? "primary" : "")}
+          aria-pressed={guarded}
+          onClick={() => setGuarded(true)}
+        >
+          Limit in the database
+        </button>
+        <button
+          className={"button " + (guarded ? "" : "primary")}
+          aria-pressed={!guarded}
+          onClick={() => setGuarded(false)}
+        >
+          Limit only on the page
+        </button>
+      </div>
+      <p className="lab-result" role="status">
+        {extra
+          ? `${extra} too many. Every phone saw an open spot, so every claim went through.`
+          : refused
+            ? `${refused} ${refused === 1 ? "guest is" : "guests are"} told the item is already full.`
+            : "Everyone gets a spot."}
+      </p>
+      <small>
+        Illustrative model. The app saves the count and the claim in one
+        DynamoDB transaction that only goes through while there is room. “Only
+        on the page” assumes every guest taps before any page refreshes.
+      </small>
+    </Shell>
+  );
+}
+function ModelLab({ slug }: { slug: string }) {
   const [demand, setDemand] = useState(50),
     [delay, setDelay] = useState(12),
     [shock, setShock] = useState(15),
@@ -11,16 +163,15 @@ export default function Lab({ slug }: { slug: string }) {
   const stock = runway(600, demand, delay);
   const hf = health(10000, 5000, shock, repay);
   return (
-    <section className="lab" aria-label="Interactive explanatory model">
-      <div className="label">
-        <span className="status-dot" />
-        INTERACTIVE FIELD STUDY /{" "}
-        {slug === "supplylens"
+    <Shell
+      kind={
+        slug === "supplylens"
           ? "INVENTORY"
           : slug === "treasuryflow"
             ? "AUTHORIZATION"
-            : "EXPOSURE"}
-      </div>
+            : "EXPOSURE"
+      }
+    >
       {slug === "supplylens" ? (
         <>
           <div className="lab-reading">
@@ -218,6 +369,6 @@ export default function Lab({ slug }: { slug: string }) {
           </small>
         </>
       )}
-    </section>
+    </Shell>
   );
 }

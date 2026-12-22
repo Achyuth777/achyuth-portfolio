@@ -11,7 +11,9 @@ export default function ProjectOverview() {
     <div className="project-overview" aria-label="Project overview">
       <div className="overview-top">
         <span>PROJECT ARCHIVE / LIVE PRODUCTS</span>
-        <span>0{index + 1} — 03</span>
+        <span>
+          {p.number} — {String(projects.length).padStart(2, "0")}
+        </span>
       </div>
       <div className="overview-layout">
         <a
