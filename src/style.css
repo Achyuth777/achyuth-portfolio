@@ -890,6 +890,45 @@ main:focus {
   height: 20px;
   cursor: pointer;
 }
+.lab-loading {
+  min-height: 480px;
+}
+.lab textarea {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px;
+  background: #ede8dc08;
+  border: 1px solid color-mix(in srgb, var(--project) 30%, transparent);
+  color: var(--ink);
+  font: 14px/1.7 "Inter";
+  resize: vertical;
+}
+.quote-check {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0 0;
+}
+.quote-check li {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: 1px solid #ede8dc20;
+  color: var(--muted);
+  font: 13px/1.6 "Inter";
+}
+.quote-check b {
+  color: #ffa18c;
+  font: 12px/1.7 monospace;
+  white-space: nowrap;
+}
+.quote-check .kept {
+  color: var(--ink);
+}
+.quote-check .kept b {
+  color: var(--project);
+}
 .lab small {
   display: block;
   font-size: 10px;

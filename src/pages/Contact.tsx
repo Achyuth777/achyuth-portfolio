@@ -21,7 +21,7 @@ export default function Contact({ embedded = false }: { embedded?: boolean }) {
         embedded={embedded}
         index="05 / CONTACT"
         title="Say hello."
-        copy="If you’re working on something in fintech, Web3 or AI, I’d like to hear about it. You can also reach out about internships or my projects."
+        copy="I’m looking for a full stack developer internship, so please write if you have one. I’d also like to hear about anything you’re building in fintech, Web3 or AI."
       />
       <div className="contact-layout">
         <div className={"signal-station " + (signal ? "signal-active" : "")}>

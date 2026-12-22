@@ -21,3 +21,24 @@ export function approvals(amount: number) {
 export function canSettle(amount: number, approved: number) {
   return amount > 0 && amount <= 25000 && approved >= approvals(amount);
 }
+// Lower-case words with single spaces around them, so only whole words match.
+const words = (text: string) =>
+  ` ${text
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/['’‘]/g, "")
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, " ")
+    .trim()} `;
+export function checkQuote(answer: string, quote: string) {
+  const said = words(quote);
+  if (said.trim().split(" ").length < 3) return "too short";
+  return words(answer).includes(said) ? "kept" : "never said";
+}
+export function claims(guests: number, spots: number, guarded: boolean) {
+  const accepted = guarded ? Math.min(guests, spots) : guests;
+  return {
+    accepted,
+    refused: guests - accepted,
+    extra: Math.max(0, accepted - spots),
+  };
+}

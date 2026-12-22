@@ -46,7 +46,7 @@ export default function RoninHero() {
       <div className="ronin-content">
         <div className="ronin-copy">
           <span className="label">
-            CHENNAI, INDIA / IT STUDENT · FULL-STACK PROJECTS
+            CHENNAI, INDIA / IT STUDENT · FULL STACK DEVELOPER
           </span>
           <h1>
             {["ACHYUTH PV //", "CODE, FINANCE", "& CURIOSITY."].map(
@@ -58,9 +58,9 @@ export default function RoninHero() {
             )}
           </h1>
           <p>
-            I’m an IT student in Chennai. I build web projects around payments,
-            supply chains and crypto — mostly because I want to understand how
-            they work.
+            I’m an IT student in Chennai. I build full stack web apps end to
+            end, mostly because I want to understand how they work. I’m looking
+            for a full stack developer internship.
           </p>
           <div className="ronin-actions">
             <a className="button primary" href="#projects">

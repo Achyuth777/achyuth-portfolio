@@ -1,7 +1,7 @@
 import { build } from "esbuild";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import React from "react";
-import { renderToString } from "react-dom/server";
+import { prerenderToNodeStream } from "react-dom/static";
 await build({
   entryPoints: ["src/App.tsx"],
   bundle: true,
@@ -21,12 +21,21 @@ await build({
 const { default: App } = await import("../.prerender/app.mjs");
 const { routes, pageTitle } = await import("../.prerender/data.mjs");
 const template = await readFile("dist/index.html", "utf8");
+// Waits for lazy parts (the case-study models). No chunk limit, so their HTML
+// stays in place instead of being hidden until JavaScript runs.
+async function render(route) {
+  const { prelude } = await prerenderToNodeStream(
+    React.createElement(App, { initialPath: route }),
+    { progressiveChunkSize: Infinity },
+  );
+  let html = "";
+  for await (const chunk of prelude) html += chunk;
+  return html;
+}
 for (const route of [...routes, "/404"]) {
+  const body = await render(route);
   const html = template
-    .replace(
-      "<!--app-->",
-      renderToString(React.createElement(App, { initialPath: route })),
-    )
+    .replace("<!--app-->", () => body)
     .replace(
       "<title>Achyuth PV // Cyber Ronin</title>",
       `<title>${pageTitle(route)}</title>`,

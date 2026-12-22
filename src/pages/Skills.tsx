@@ -4,36 +4,53 @@ import "../skills-cards.css";
 
 const groups = [
   {
-    title: "Frameworks & interfaces",
+    title: "Frontend",
     items: [
-      ["React", "react", "Interfaces across my projects", "supplylens"],
+      ["React", "react", "Interfaces across my projects", "callcoach"],
       ["Next.js", "nextjs", "Argus AI application", "argus-ai"],
       ["Tailwind CSS", "tailwindcss", "Product layouts & styling", "argus-ai"],
-      ["Spring Boot", "spring", "TreasuryFlow backend", "treasuryflow"],
+      ["HTML & CSS", "html5", "Responsive pages", "potluck-pledge"],
     ],
   },
   {
-    title: "Backend, data & Web3",
+    title: "Backend & Web3",
     items: [
-      [
-        "PostgreSQL",
-        "postgresql",
-        "TreasuryFlow relational data",
-        "treasuryflow",
-      ],
-      ["MongoDB", "mongodb", "Course: MongoDB with Python", ""],
-      ["Cloudflare", "cloudflare", "Workers & D1 deployment", "supplylens"],
+      ["Node.js", "nodejs", "Potluck Pledge API", "potluck-pledge"],
+      ["Java", "java", "CallCoach & TreasuryFlow", "callcoach"],
+      ["Spring Boot", "spring", "REST APIs & WebSocket", "callcoach"],
       ["Solidity", "solidity", "Local payment contracts", "treasuryflow"],
     ],
   },
   {
-    title: "Languages",
+    title: "Databases",
+    items: [
+      [
+        "PostgreSQL",
+        "postgresql",
+        "CallCoach & TreasuryFlow data",
+        "treasuryflow",
+      ],
+      ["DynamoDB", "dynamodb", "Potluck Pledge claims", "potluck-pledge"],
+      ["MongoDB", "mongodb", "Course: MongoDB with Python", ""],
+      ["SQL", "sql", "Queries & relational data", "treasuryflow"],
+    ],
+  },
+  {
+    title: "Cloud & deployment",
+    items: [
+      ["AWS", "aws", "Lambda, API Gateway, Amplify", "potluck-pledge"],
+      ["Docker", "docker", "TreasuryFlow containers", "treasuryflow"],
+      ["Vercel", "vercel", "CallCoach frontend", "callcoach"],
+      ["Cloudflare", "cloudflare", "Workers & D1 deployment", "supplylens"],
+    ],
+  },
+  {
+    title: "Languages & tools",
     items: [
       ["TypeScript", "typescript", "Typed application code", "supplylens"],
       ["JavaScript", "javascript", "Web development", ""],
-      ["Java", "java", "TreasuryFlow backend", "treasuryflow"],
       ["Python", "python", "Coursework & practice", ""],
-      ["SQL", "sql", "Queries & relational data", "treasuryflow"],
+      ["Git", "git", "Version control & GitHub Actions", "callcoach"],
     ],
   },
 ];
@@ -110,8 +127,9 @@ export default function Skills({ embedded = false }: { embedded?: boolean }) {
       <section className="tool-support">
         <Label>ALSO IN THE PROJECTS</Label>
         <p>
-          Solana web3.js · Wallet Adapter · Kamino SDK · ethers.js · Ganache ·
-          Gemini API · Recharts · Drizzle ORM · Zod · D1 · R2
+          Gemini API · JUnit · Vitest · AWS SAM · Render · Three.js · Solana
+          web3.js · Wallet Adapter · Kamino SDK · ethers.js · Ganache · Recharts
+          · Drizzle ORM · Zod · D1 · R2
         </p>
         <p className="tool-support-note">
           I’m exploring risk modeling and demand forecasting through Argus AI

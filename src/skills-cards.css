@@ -86,7 +86,8 @@
   object-fit: contain;
   transition: transform 0.25s;
 }
-.tool-logo-nextjs img { filter: invert(1); }
+.tool-logo-nextjs img,
+.tool-logo-vercel img { filter: invert(1); }
 .tool-logo-solidity img {
   filter: brightness(0) invert(90%) sepia(18%) saturate(700%) hue-rotate(337deg);
 }

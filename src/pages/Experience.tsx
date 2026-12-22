@@ -40,12 +40,12 @@ const chapters = [
     link: linkedin,
   },
   {
-    date: "2025",
+    date: "APR 2025 — MAY 2026",
     year: "2025",
     kind: "Community",
     title: "From attending Web3 events to hosting one",
     place: "Stellar India · Ambassador",
-    body: "After attending Web3 events around Chennai, I helped host StellarVerse: Chennai Edition. Being on the organising side gave me a different view of how these communities come together.",
+    body: "After attending Web3 events around Chennai, I helped host StellarVerse: Chennai Edition. As an ambassador I organised a Stellar Blockchain Basics session in Chennai and promoted the technology to developers. Being on the organising side gave me a different view of how these communities come together.",
     link: linkedin,
   },
   {
@@ -58,22 +58,22 @@ const chapters = [
     link: linkedin,
   },
   {
-    date: "AUG 2025",
+    date: "AUG 2025 — PRESENT",
     year: "2025",
     kind: "Work",
-    title: "Taking on the Web3 lead role",
+    title: "Taking on the Web3 head role",
     place: "CodeKrafters · SRM Ramapuram",
-    body: "I joined the club’s leadership as Web3 Lead. I’m also listed as a host of Launchpad, our introduction to the club and its different domains.",
+    body: "I joined the club’s leadership, and I’m its Web3 Head. I also helped host Launchpad, our introduction to the club and its different domains.",
     link: "https://www.codekrafters.tech/team",
     extra: "https://luma.com/evpe7or8",
   },
   {
-    date: "2026",
+    date: "MAY 2026 — JUL 2026",
     year: "2026",
     kind: "Work",
     title: "Working on the growth side of AI",
     place: "Kodeus AI · Growth Marketing Intern",
-    body: "I worked on growth marketing at Kodeus AI. It’s a side of product work I’m interested in alongside development: how people find a product and understand what it does.",
+    body: "I worked on growth marketing at Kodeus AI, creating content and working on outreach. It’s a side of product work I’m interested in alongside development: how people find a product and understand what it does.",
     link: linkedin,
   },
   {
@@ -82,12 +82,22 @@ const chapters = [
     kind: "Building",
     title: "Three projects I can actually show you",
     place: "SupplyLens · TreasuryFlow · Argus AI",
-    body: "Inventory planning, payment approvals and DeFi risk. These are the problems behind my three main projects. You can open the demos, read the code and try the small simulations on this site.",
+    body: "Inventory planning, payment approvals and DeFi risk. Those are the problems behind these three projects. You can open the demos, read the code and try the small simulations on this site.",
+    link: "/projects",
+  },
+  {
+    date: "DEC 2026",
+    year: "2026",
+    kind: "Building",
+    title: "An interview coach and an AWS hackathon",
+    place: "CallCoach · Potluck Pledge",
+    body: "I built CallCoach for practising interviews out loud, with an AI interviewer that asks follow-up questions. In the same month, four of us built Potluck Pledge for WeMakeDevs Winter Hacks and put it live on AWS.",
     link: "/projects",
   },
 ];
 const credentials = [
-  ["COMPLETION SHARED ON LINKEDIN", "Artificial intelligence", "IBM", ""],
+  ["COMPLETION SHARED ON LINKEDIN", "Getting Started with AI", "IBM", ""],
+  ["COURSE", "AI Fluency", "Claude Academy", ""],
   [
     "AUG 2025",
     "Solidity Smart Contract Development",
@@ -150,7 +160,8 @@ export default function Experience({
             />
           </div>
           <span className="chapter-count" aria-live="polite">
-            {String(opened.length).padStart(2, "0")} / 09 chapters explored
+            {String(opened.length).padStart(2, "0")} / {chapters.length}{" "}
+            chapters explored
           </span>
           <div className="year-index">
             {["2024", "2025", "2026"].map((y) => (
@@ -285,7 +296,7 @@ export default function Experience({
           ))}
         </div>
         <p className="credential-footnote">
-          These entries are listed on my LinkedIn profile. Programme
+          These entries are listed on my résumé or LinkedIn profile. Programme
           participation and paper presentation are shown separately from
           technical course titles.
         </p>
