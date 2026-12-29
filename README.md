@@ -68,8 +68,8 @@ Keep the facts in both files and on the site the same.
 - `src/pages/`: seven page components; one data-driven case-study template serves every project route.
 - `src/data.ts`: verified identity/project data and route definitions.
 - `src/components/UI.tsx`: shared headings, buttons, original SVG project portraits and project cards.
-- `src/components/Scene.tsx`: static SVG fallback and viewport-triggered import.
-- `src/components/three-scene.ts`: original 3D gates/networks; capped DPR, on-demand rendering, visibility and reduced-motion handling, disposal.
+- `src/components/Scene.tsx`: legacy 3D code from an earlier version; no longer imported and not in the production bundle.
+- `src/components/three-scene.ts`: legacy 3D code from an earlier version; no longer imported and not in the production bundle.
 - `src/components/Labs.tsx` + `src/labs.ts`: interactive quote, claim, inventory, approval and stress models, with pure tested calculations. Loaded only on case-study pages.
 - `src/vendor/`: selected official React Bits Magnet and SpotlightCard sources and license. See [component research](docs/COMPONENT-RESEARCH.md).
 - `scripts/prerender.mjs`: server-rendered static output, distinct route titles and 404.
@@ -94,6 +94,6 @@ Signature systems connect the site: Ronin reality-shift hero, mission index navi
 
 The original orange/cream image pair, Orbitron headings, Inter supporting text and cursor spotlight replace the superseded Atelier film composition. A keyboard/touch-friendly “Shift reality” button reveals the complete alternate scene. All routes, project records, links and interactive case-study models remain.
 
-`RoninHero.tsx` owns the restored hero; `ProjectOverview.tsx` provides the shared home/projects installation with project selection, unseal slider, close-up camera and direct case-study/demo links. `ronin.css` replaces the old cinematic stylesheet. The Vimeo reference ([Bruma Parfum](https://vimeo.com/1016048320)) informed warm lighting, textured surroundings and close-up product framing. Its footage, perfume bottle and proprietary assets are not embedded or copied.
+`RoninHero.tsx` owns the restored hero; `ProjectOverview.tsx` provides the shared home/projects overview with project tabs, a landing-page screenshot preview, and links to the case study, live demo and GitHub. `ronin.css` replaces the old cinematic stylesheet. The Vimeo reference ([Bruma Parfum](https://vimeo.com/1016048320)) informed warm lighting, textured surroundings and close-up product framing. Its footage, perfume bottle and proprietary assets are not embedded or copied.
 
-Three.js renders original metal/amber network, ledger and optical-risk cores surrounded by displaced, faceted shells. Unsealing separates the surrounding pieces; camera zoom and pointer response provide inspection. The native-dialog inspector uses the same installation. WebGL is lazy, capped at 1–1.5 DPR, renders on demand, pauses when hidden and disposes resources. Lightweight project cards no longer create a renderer on every hover. An illustrated, zoomable fallback remains when WebGL is unavailable.
+Earlier iterations used Three.js to render original metal/amber network, ledger and optical-risk cores, with lazy WebGL, on-demand rendering and an illustrated fallback. That 3D installation is no longer part of the live site.
